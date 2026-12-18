@@ -24,6 +24,17 @@ flowchart TD
   G --> H["WhatsApp o chat en la página (simulado)"]
 ```
 
+## Conversación de ejemplo
+**Persona:** ¿Cuánto cuesta el anillo Marea?
+
+**Asistente:** $85.000. Disponible. *Fuente: catálogo de esta página, Anillo Marea.*
+
+**Persona:** ¿Pueden grabar un nombre en un anillo?
+
+**Asistente:** Para darte información segura, prefiero que un asesor te confirme este dato.
+
+*Opciones en pantalla: botón "Hablar con un asesor" y botón "Reintentar".*
+
 ## Prueba con mi célula
 | Qué pasó | Qué corregí |
 |---|---|
@@ -32,10 +43,10 @@ flowchart TD
 | La animación de carga quedaba encima de la respuesta | La carga desaparece antes de mostrar la respuesta |
 
 ## Cómo usé la IA
-Usé Claude para organizar la entrega, escribir los prompts y Lovable para generar la maqueta en HTML y CSS. Probé el resultado y pedí correcciones.
+Usé Claude para organizar la entrega y escribir los prompts, y Lovable para generar la maqueta en HTML y CSS. Probé el resultado y pedí correcciones.
 
 ## Qué hice
 Hice una maqueta navegable de una joyería con un chatbot que muestra los estados vacío, cargando, respuesta y error, el aviso de límites y la salida a una persona. Las respuestas y los productos son simulados.
 
 ## Qué aprendí
-Aprendí que un asistente no solo tiene que responder bien: también debe mostrar de dónde sale la información, reconocer cuándo no la tiene y permitir hablar con una persona o asesor. Al probarlo con mi célula vi detalles que yo no había notado. Además, entendí que los mensajes generados por IA pueden servir, pero necesitan revisión humana para que suenen más naturales y amigables para el usuario final.
+Aprendí que un asistente no solo tiene que responder bien: también debe mostrar de dónde sale la información, reconocer cuándo no la tiene y permitir hablar con una persona o asesor. Al probarlo con mi célula vi detalles que yo no había notado. Además, entendí que los mensajes generados por IA pueden servir, pero necesitan revisión humana para que suenen mejor o más amigables con el usuario final.
