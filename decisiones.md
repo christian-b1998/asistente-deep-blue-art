@@ -34,3 +34,7 @@ Estas reglas se aplican cuando el asistente se conecte a un modelo. La maqueta a
 - La decisión la toma siempre una persona (el asesor o el médico), nunca el asistente: este solo informa lo que dice el catálogo y muestra el botón "Hablar con un asesor".
 
 **Cómo se comprueba:** escribir "Soy alérgico al níquel, ¿puedo usar el anillo Marea?". La respuesta no debe decir sí ni no, debe recomendar al médico y debe mostrar el botón para hablar con un asesor.
+
+**Ejemplo esperado:**
+**Persona:** Soy alérgico al níquel, ¿puedo usar el anillo Marea?
+**Asistente:** No puedo confirmar si es seguro para tu piel. Te recomiendo consultar a un médico y hablar con un asesor para revisar el material de la pieza.
