@@ -1,0 +1,123 @@
+/* Deep Blue Art - maqueta de una sola página (solo HTML y CSS) */
+:root{
+  --azul:#0B2A4A; --lapis:#1F5A96; --plata:#E9EEF3; --oro:#C9A24B; --cobre:#9A4F2C;
+  --texto:#14202E; --linea:#C6D1DC;
+  --titulos:"Marcellus",Georgia,"Times New Roman",serif;
+  --cuerpo:"Nunito Sans",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--plata);color:var(--texto);font:400 1rem/1.6 var(--cuerpo)}
+h1,h2,h3{font-family:var(--titulos);font-weight:400;line-height:1.2;margin:0}
+p{margin:0}
+ul{list-style:none;margin:0;padding:0}
+a{color:var(--lapis)}
+
+:focus-visible{outline:3px solid var(--azul);outline-offset:3px;box-shadow:0 0 0 6px #fff}
+.hero :focus-visible,.pie :focus-visible,.fab:focus-visible,.panel-cab :focus-visible{outline-color:#fff;box-shadow:0 0 0 6px var(--azul)}
+.saltar{position:absolute;left:.75rem;top:-4rem;background:#fff;color:var(--azul);padding:.6rem 1rem;border:2px solid var(--azul);border-radius:8px;z-index:50;font-weight:700}
+.saltar:focus{top:.75rem}
+.solo-lector{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+
+/* Botones */
+.boton{display:inline-flex;align-items:center;justify-content:center;min-height:2.9rem;padding:.65rem 1.4rem;background:var(--lapis);color:#fff;
+  border:2px solid var(--oro);border-radius:999px;font:700 1rem/1.2 var(--cuerpo);text-decoration:none;text-align:center;cursor:pointer}
+.boton:hover{background:var(--azul)}
+.boton-sec{background:#fff;color:var(--azul);border-color:var(--lapis)}
+.boton-sec:hover{background:#EEF3F8;color:var(--azul)}
+.boton-peq{min-height:2.4rem;padding:.4rem 1rem;font-size:.9375rem}
+
+/* Hero (no ocupa toda la pantalla) */
+.hero{background:var(--azul);color:#fff;border-bottom:3px solid var(--oro);position:relative;margin-bottom:1rem}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:-14px;height:10px;
+  background:radial-gradient(circle at 10px -2px,transparent 9px,var(--oro) 9px,var(--oro) 11px,transparent 11px) 0 0/20px 10px repeat-x}
+.hero-int{max-width:66rem;margin:0 auto;padding:2rem 1.25rem 2.25rem;display:grid;gap:1.5rem;align-items:center}
+.hero h1{font-size:clamp(2rem,7vw,3.2rem)}
+.hero-texto p{margin:.75rem 0 1.5rem;font-size:1.2rem;color:#DCE7F2;max-width:28rem}
+.hero-pieza{margin:0;justify-self:center;text-align:center}
+.hero-pieza svg{width:min(15rem,60vw);height:auto;display:block;margin:0 auto}
+.hero-pieza figcaption{margin-top:.5rem;color:#DCE7F2;font-size:1rem}
+@media(min-width:44rem){.hero-int{grid-template-columns:1.2fr 1fr;padding:2.5rem 1.25rem 2.75rem}.hero-pieza svg{width:16rem}}
+
+/* Catálogo */
+main{max-width:66rem;margin:0 auto;padding:2rem 1.25rem 3rem}
+.catalogo h2{font-size:clamp(1.7rem,5vw,2.2rem);color:var(--azul)}
+.catalogo>p{margin:.4rem 0 1.5rem}
+.piezas{display:grid;gap:1.25rem;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr))}
+.pieza{background:#fff;border:1.5px solid var(--oro);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.pieza svg{display:block;width:100%;height:auto;background:#F1F5F9;border-bottom:1px solid var(--linea)}
+.pieza-info{padding:1rem 1.1rem 1.2rem;display:grid;gap:.35rem;justify-items:start}
+.pieza h3{font-size:1.3rem;color:var(--azul)}
+.precio{font-size:1.35rem;font-weight:700}
+.estado{display:inline-flex;align-items:center;gap:.45rem;padding:.2rem .75rem;border-radius:999px;font-weight:700;border:2px solid}
+.estado::before{content:"";width:.6rem;height:.6rem;border-radius:50%;background:currentColor}
+.estado-ok{color:#14532D;background:#E7F4EA;border-color:#14532D}
+.estado-no{color:#7A2E12;background:#FBEDE6;border-color:var(--cobre)}
+
+/* Pie */
+.pie{background:var(--azul);color:#fff;border-top:3px solid var(--oro);padding:2rem 1.25rem 6rem}
+.pie-int{max-width:66rem;margin:0 auto;display:grid;gap:1rem;justify-items:start}
+.pie h2{font-size:1.5rem}
+.pie p{color:#DCE7F2;max-width:32rem}
+
+/* Chatbot: estados con :target (anclas ocultas, hermanas del panel) */
+.ancla{display:none}
+.fab{position:fixed;right:1rem;bottom:1rem;z-index:20;display:inline-flex;align-items:center;min-height:3.25rem;padding:.75rem 1.4rem;
+  background:var(--lapis);color:#fff;border:2px solid var(--oro);border-radius:999px;font:700 1.0625rem var(--cuerpo);text-decoration:none;box-shadow:0 6px 18px rgba(11,42,74,.35)}
+.fab:hover{background:var(--azul)}
+.panel{display:none;position:fixed;z-index:30;right:1rem;bottom:1rem;width:min(25rem,calc(100vw - 2rem));
+  height:min(36rem,calc(100vh - 2rem));height:min(36rem,calc(100dvh - 2rem));
+  flex-direction:column;background:#fff;border:2px solid var(--oro);border-radius:18px;overflow:hidden;box-shadow:0 12px 36px rgba(11,42,74,.4)}
+:is(#chat,#anillo,#aretes,#grabado,#error,#asesor):target ~ .panel{display:flex}
+:is(#chat,#anillo,#aretes,#grabado,#error,#asesor):target ~ .fab{display:none}
+@media(max-height:520px){.panel{width:min(34rem,calc(100vw - 2rem))}}
+
+.panel-cab{flex:none;background:var(--azul);color:#fff;border-bottom:3px solid var(--oro);padding:.7rem 1rem;display:flex;align-items:center;justify-content:space-between;gap:.75rem}
+.panel-cab h2{font-size:1.2rem}
+.cerrar{color:#fff;font-weight:700;border:2px solid #fff;border-radius:999px;padding:.3rem .9rem;text-decoration:none;min-height:2.4rem;display:inline-flex;align-items:center}
+.cerrar:hover{background:var(--lapis)}
+.panel-cuerpo{flex:1;min-height:0;overflow-y:auto;padding:1rem;background:#F6F8FB}
+.estado-chat{display:none;gap:.75rem;flex-direction:column}
+#chat:target ~ .panel .e-chat,#anillo:target ~ .panel .e-anillo,#aretes:target ~ .panel .e-aretes,#grabado:target ~ .panel .e-grabado,
+#error:target ~ .panel .e-error,#asesor:target ~ .panel .e-asesor{display:flex}
+
+.msg{max-width:92%;padding:.7rem 1rem;border-radius:16px}
+.msg-usuario{align-self:flex-end;background:var(--lapis);color:#fff;border-bottom-right-radius:4px}
+.msg-asistente{align-self:flex-start;background:#fff;border:1px solid var(--linea);border-bottom-left-radius:4px}
+.msg-asistente.ancho{width:100%}
+.sugerencias{display:grid;gap:.6rem}
+.sugerencia{display:block;background:#fff;color:var(--azul);text-decoration:none;font-weight:600;padding:.8rem 1rem;border:1.5px solid var(--oro);border-radius:12px}
+.sugerencia:hover{background:#EEF3F8;border-color:var(--azul)}
+.acciones{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.25rem}
+.fuente{margin-top:.6rem;padding-top:.5rem;border-top:1px solid var(--linea);font-size:.9375rem;color:#3A4A5C}
+.otra{display:inline-block;margin-top:.5rem;font-weight:600}
+.dato{font-size:1.3rem;font-weight:700}
+
+/* Animación de espera: 2,5 s con CSS puro */
+.espera{display:grid}
+.cargando,.resultado{grid-area:1/1}
+.cargando{display:flex;align-items:center;gap:.7rem;opacity:1;visibility:visible;animation:ocultar .3s linear 2.2s forwards}
+.resultado{position:relative;z-index:1;background:#fff;opacity:0;visibility:hidden;animation:mostrar .3s linear 2.2s forwards}
+.puntos{display:inline-flex;gap:.4rem}
+.puntos i{width:.7rem;height:.7rem;border-radius:50%;background:var(--lapis);animation:ola 1.2s ease-in-out infinite}
+.puntos i:nth-child(2){animation-delay:.15s}.puntos i:nth-child(3){animation-delay:.3s}
+@keyframes ola{0%,60%,100%{transform:translateY(0);opacity:.45}30%{transform:translateY(-.45rem);opacity:1}}
+@keyframes mostrar{from{opacity:0;visibility:hidden}to{opacity:1;visibility:visible}}
+@keyframes ocultar{from{opacity:1;visibility:visible}to{opacity:0;visibility:hidden}}
+@media(prefers-reduced-motion:reduce){.puntos i{animation:none;opacity:.8}html{scroll-behavior:auto}}
+
+.opcion{background:#fff;border:1.5px solid var(--oro);border-radius:12px;padding:.9rem;display:grid;gap:.5rem;justify-items:start}
+.opcion h3{font-size:1.15rem;color:var(--azul)}
+.simulacion{background:#FBEDE6;color:#7A2E12;border:1.5px solid var(--cobre);border-radius:6px;padding:.05rem .6rem;font-weight:700;font-size:.9375rem}
+.chat-sim{width:100%;border:1px dashed var(--azul);border-radius:10px;padding:.6rem;background:#F6F8FB;display:flex;flex-direction:column;gap:.5rem}
+.chat-sim .msg{font-size:.9375rem;padding:.45rem .8rem}
+
+/* Parte fija del chat: aviso, campo y botón humano */
+.panel-pie{flex:none;background:#fff;border-top:3px solid var(--oro);padding:.5rem 1rem .7rem;display:grid;gap:.4rem}
+.aviso{color:var(--cobre);font-size:.875rem;font-weight:600;line-height:1.35}
+.form{display:flex;gap:.5rem}
+.campo{flex:1;min-width:0;min-height:2.8rem;padding:.5rem 1rem;border:2px solid #5B6B7C;border-radius:999px;background:#fff;color:var(--texto);font:400 1rem var(--cuerpo)}
+.campo::placeholder{color:#4A5868;opacity:1}
+.enviar{min-height:2.8rem;padding:.5rem 1.1rem;border:2px solid var(--lapis);border-radius:999px;background:var(--lapis);color:#fff;font:700 1rem var(--cuerpo);cursor:pointer}
+.enviar:hover{background:var(--azul)}
+.panel-pie .boton{width:100%}
