@@ -5,6 +5,8 @@ Maqueta: https://christian-b1998.github.io/asistente-deep-blue-art/
 ## Caso de uso
 Una persona que visita la página de la joyería quiere saber el precio de una pieza o si está disponible. El asistente responde con la información del catálogo y muestra la fuente. Si no tiene el dato, lo envía con un asesor.
 
+Decisiones de uso responsable: [decisiones.md](decisiones.md)
+
 ## Flujo de interacción
 ```mermaid
 flowchart TD
